@@ -33,15 +33,40 @@ void tampilkanMenu(void) {
     printf("0. Keluar\n");
 }
 
+int validasiAngka(int bawah, int atas) {
+    char baris[50];
+    int angka;
+
+    if (fgets(baris, sizeof(baris), stdin) != NULL && sscanf(baris, "%d", &angka) == 1 ) {
+        if (angka >= bawah && angka <= atas) {
+            return angka;
+        }
+    }
+    printf("Input tidak valid, coba lagi.");
+}
+
+void validasiTeks(const char *pesan, char tujuan[], int ukuran) {
+    printf("%s", pesan);
+    do {
+        fgets(tujuan, ukuran, stdin);
+        tujuan[strcspn(tujuan, "\n")] = '\0';
+
+        if (tujuan[0] == '\0') {
+            printf("Tidak boleh kosong.\n");
+        }
+    } while (tujuan[0] == '\0');   
+}
+
+
 int main(void) {
    /*Array of struct dan penghitung isinya*/
    pinjaman data[KAPASITAS];
    int jumlahData = 0;
    int pilihan;
 
-   do {
+    do {
         tampilkanMenu();
-        scanf("%d", &pilihan);
+        pilihan = validasiAngka(0, 6);
 
         switch (pilihan) {
             case 1: printf("[Tambah data - belum dibuat]\n"); break;
@@ -51,9 +76,8 @@ int main(void) {
             case 5: printf("[Rekap - belum dibuat]\n"); break;
             case 6: printf("[Cari - belum dibuat]\n"); break;
             case 0: printf("[keluar - Terima kasih\n"); break;
-            default: printf("Pilihan tidak valid!\n"); 
         }
-   } while (pilihan != 0);
+    } while (pilihan != 0);
 
    return 0;
 }
