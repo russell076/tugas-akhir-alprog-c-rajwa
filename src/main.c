@@ -27,9 +27,8 @@ void tampilkanMenu(void) {
     printf("1. Tambah data\n");
     printf("2. Tampilkan data\n");
     printf("3. Perbarui status\n");
-    printf("4. Lihat yang telat\n");
-    printf("5. Rekap\n");
-    printf("6. Cari\n");
+    printf("4. Rekap\n");
+    printf("5. Cari\n");
     printf("0. Keluar\n");
 }
 
@@ -65,8 +64,8 @@ int validasiAngka(const char *pesan, int bawah, int atas) {
 
 
 void validasiTeks(const char *pesan, char tujuan[], int ukuran) {
-    printf("%s", pesan);
     do {
+        printf("%s", pesan);
         fgets(tujuan, ukuran, stdin);
         tujuan[strcspn(tujuan, "\n")] = '\0';
 
@@ -187,20 +186,52 @@ void cetakBaris(pinjaman p) {
         teksStatus);
 }
 
+
+int urutkanData(pinjaman data[], int jumlahData, pinjaman hasil[]) {
+
+    // Salin seluruh data ke array hasil
+    for (int i = 0; i < jumlahData; i++) {
+        hasil[i] = data[i];
+    }
+
+    // Selection Sort berdasarkan sisaHari terkecil
+    for (int i = 0; i < jumlahData - 1; i++) {
+        int idxMin = i;
+
+        for (int j = i + 1; j < jumlahData; j++) {
+            if (hasil[j].sisaHari < hasil[idxMin].sisaHari) {
+                idxMin = j;
+            }
+        }
+
+        // Tukar posisi data
+        pinjaman temp = hasil[i];
+        hasil[i] = hasil[idxMin];
+        hasil[idxMin] = temp;
+    }
+
+    return jumlahData;
+}
+
 void tampilkanData(pinjaman data[], int jumlahData) {
+    pinjaman hasil[KAPASITAS];
+
     if (jumlahData == 0) {
         printf("Belum ada data.\n");
         return;
     }
 
+    urutkanData(data, jumlahData, hasil);
+
     cetakHeader();
 
     for (int i = 0; i < jumlahData; i++) {
-        cetakBaris(data[i]);
+        cetakBaris(hasil[i]);
     }
 
     printf("=======================================================================================================================\n");
 }
+
 
 void tambahData(pinjaman data[], int *jumlahData) {
     pinjaman baru;
@@ -246,7 +277,6 @@ void tambahData(pinjaman data[], int *jumlahData) {
 }
 
 
-
 int main(void) {
    /*Array of struct dan penghitung isinya*/
    pinjaman data[KAPASITAS];
@@ -258,15 +288,14 @@ int main(void) {
 
     do {
         tampilkanMenu();
-        pilihan = validasiAngka("Masukkan pilihan: ", 0, 6);
+        pilihan = validasiAngka("Masukkan pilihan: ", 0, 5);
 
         switch (pilihan) {
             case 1: tambahData(data, &jumlahData); break;
             case 2: tampilkanData(data, jumlahData); break;
             case 3: printf("[Perbarui status - belum dibuat]\n"); break;
-            case 4: printf("[Data terlambat - belum dibuat]\n"); break;
-            case 5: printf("[Rekap - belum dibuat]\n"); break;
-            case 6: printf("[Cari - belum dibuat]\n"); break;
+            case 4: printf("[Rekap - belum dibuat]\n"); break;
+            case 5: printf("[Cari - belum dibuat]\n"); break;
             case 0: printf("[keluar - Terima kasih\n"); break;
         }
     } while (pilihan != 0);
