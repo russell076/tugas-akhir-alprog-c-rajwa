@@ -276,6 +276,117 @@ void tambahData(pinjaman data[], int *jumlahData) {
     printf("Data berhasil ditambahkan.\n");
 }
 
+void cariData(pinjaman data[], int jumlahData) {
+    char namaCari[PANJANG_NAMA];
+    pinjaman hasilCari[KAPASITAS];
+    int ditemukan = 0;
+
+    if (jumlahData == 0) {
+        printf("Belum ada data.\n");
+        return;
+    }
+
+    validasiTeks("Masukkan nama pihak yang dicari: ",
+                 namaCari, PANJANG_NAMA);
+
+    // Mencari data berdasarkan nama pihak
+    for (int i = 0; i < jumlahData; i++) {
+        if (strcmp(data[i].namaPihak, namaCari) == 0) {
+            hasilCari[ditemukan] = data[i];
+            ditemukan++;
+        }
+    }
+
+    if (ditemukan == 0) {
+        printf("Data dengan nama pihak '%s' tidak ditemukan.\n", namaCari);
+        return;
+    }
+
+    // Mengurutkan hasil pencarian berdasarkan tenggat
+    for (int i = 0; i < ditemukan - 1; i++) {
+        int idxMin = i;
+
+        for (int j = i + 1; j < ditemukan; j++) {
+            if (hasilCari[j].sisaHari < hasilCari[idxMin].sisaHari) {
+                idxMin = j;
+            }
+        }
+
+        pinjaman temp = hasilCari[i];
+        hasilCari[i] = hasilCari[idxMin];
+        hasilCari[idxMin] = temp;
+    }
+
+    // Menampilkan hasil pencarian
+    printf("\nHasil pencarian untuk '%s':\n", namaCari);
+    cetakHeader();
+
+    for (int i = 0; i < ditemukan; i++) {
+        cetakBaris(hasilCari[i]);
+    }
+
+    printf("=======================================================================================================================\n");
+    printf("Ditemukan %d data.\n", ditemukan);
+}
+
+
+void perbaruiStatus(pinjaman data[], int jumlahData) {
+    int idCari;
+    int ditemukan = -1;
+    int pilihan;
+
+    // Memeriksa ketersediaan data
+    if (jumlahData == 0) {
+        printf("Belum ada data peminjaman.\n");
+        return;
+    }
+
+    // Meminta ID peminjaman
+    idCari = validasiAngka("Masukkan ID peminjaman: ", 1, 1000000);
+
+    if (idCari == -1) {
+        return;
+    }
+
+    // Mencari data berdasarkan ID
+    for (int i = 0; i < jumlahData; i++) {
+        if (data[i].id == idCari) {
+            ditemukan = i;
+            break;
+        }
+    }
+
+    // Memeriksa apakah ID ditemukan
+    if (ditemukan == -1) {
+        printf("ID peminjaman tidak ditemukan.\n");
+        return;
+    }
+
+    // Memeriksa status saat ini
+    if (data[ditemukan].status == 1) {
+        printf("Status sudah kembali.\n");
+        return;
+    }
+
+    // Meminta konfirmasi
+    pilihan = validasiAngka(
+        "1. Sudah kembali\n"
+        "2. Belum kembali\n"
+        "Pilihan: ", 1, 2
+    );
+
+    if (pilihan == -1) {
+        return;
+    }
+
+    // Memperbarui status
+    if (pilihan == 1) {
+        data[ditemukan].status = 1;
+        printf("Status berhasil diperbarui.\n");
+    } else {
+        printf("Status tidak berubah.\n");
+    }
+}
 
 int main(void) {
    /*Array of struct dan penghitung isinya*/
@@ -293,10 +404,10 @@ int main(void) {
         switch (pilihan) {
             case 1: tambahData(data, &jumlahData); break;
             case 2: tampilkanData(data, jumlahData); break;
-            case 3: printf("[Perbarui status - belum dibuat]\n"); break;
+            case 3: perbaruiStatus(data, jumlahData); break;
             case 4: printf("[Rekap - belum dibuat]\n"); break;
-            case 5: printf("[Cari - belum dibuat]\n"); break;
-            case 0: printf("[keluar - Terima kasih\n"); break;
+            case 5: cariData(data, jumlahData); break;
+            case 0: printf("Terima kasih\n"); break;
         }
     } while (pilihan != 0);
 
