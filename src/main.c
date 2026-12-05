@@ -135,14 +135,8 @@ void dataContoh(pinjaman data[], int *jumlahData){
     *jumlahData = 5;
 }
 
-
-
-void tampilkanData(pinjaman data[], int jumlahData) {
-    if (jumlahData == 0) {
-        printf("Belum ada data.\n");
-        return;
-    }
-
+// Cetak Header Tabel untuk menampilkan data 
+void cetakHeader(void) {
     printf("\n");
     printf("=======================================================================================================================\n");
     printf("%-4s | %-18s | %-15s | %-12s | %-13s | %-15s | %-8s | %-15s\n",
@@ -150,44 +144,59 @@ void tampilkanData(pinjaman data[], int jumlahData) {
         "Arah", "Nominal", "Tenggat", "Status");
     printf("=======================================================================================================================\n");
 
+}
+
+// Cetak baris tabel untuk menampilkan data
+void cetakBaris(pinjaman p) {
+    const char *teksArah;
+    const char *teksStatus;
+    char teksJumlah[30];
+
+    // Menentukan arah peminjaman
+    if (p.arah == 1) {
+        teksArah = "Meminjamkan";
+    } else {
+        teksArah = "Meminjam";
+    }
+
+    // Menentukan format nominal
+    if (p.jenis == 1) {
+        snprintf(teksJumlah, sizeof(teksJumlah),
+                 "Rp %d", p.nominal);
+    } else {
+        snprintf(teksJumlah, sizeof(teksJumlah),
+                 "%d unit", p.nominal);
+    }
+
+    // Menentukan status pengembalian
+    if (p.status == 1) {
+        teksStatus = "Sudah kembali";
+    } else {
+        teksStatus = "Belum kembali";
+    }
+
+    // Menampilkan seluruh data
+    printf("%-4d | %-18s | %-15s | %-12s | %-13s | %-15s | %-8d | %-15s\n",
+        p.id,
+        p.namaBarang,
+        p.namaPihak,
+        p.kelompok,
+        teksArah,
+        teksJumlah,
+        p.sisaHari,
+        teksStatus);
+}
+
+void tampilkanData(pinjaman data[], int jumlahData) {
+    if (jumlahData == 0) {
+        printf("Belum ada data.\n");
+        return;
+    }
+
+    cetakHeader();
+
     for (int i = 0; i < jumlahData; i++) {
-        const char *teksArah;
-        const char *teksStatus;
-        char teksJumlah[30];
-
-        // Menentukan arah peminjaman
-        if (data[i].arah == 1) {
-            teksArah = "Meminjamkan";
-        } else {
-            teksArah = "Meminjam";
-        }
-
-        // Menentukan format nominal
-        if (data[i].jenis == 1) {
-            snprintf(teksJumlah, sizeof(teksJumlah),
-                     "Rp %d", data[i].nominal);
-        } else {
-            snprintf(teksJumlah, sizeof(teksJumlah),
-                     "%d unit", data[i].nominal);
-        }
-
-        // Menentukan status pengembalian
-        if (data[i].status == 1) {
-            teksStatus = "Sudah kembali";
-        } else {
-            teksStatus = "Belum kembali";
-        }
-
-        // Menampilkan seluruh data
-        printf("%-4d | %-18s | %-15s | %-12s | %-13s | %-15s | %-8d | %-15s\n",
-            data[i].id,
-            data[i].namaBarang,
-            data[i].namaPihak,
-            data[i].kelompok,
-            teksArah,
-            teksJumlah,
-            data[i].sisaHari,
-            teksStatus);
+        cetakBaris(data[i]);
     }
 
     printf("=======================================================================================================================\n");
@@ -235,6 +244,7 @@ void tambahData(pinjaman data[], int *jumlahData) {
     (*jumlahData)++;
     printf("Data berhasil ditambahkan.\n");
 }
+
 
 
 int main(void) {
