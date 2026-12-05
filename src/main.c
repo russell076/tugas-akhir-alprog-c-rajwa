@@ -388,6 +388,57 @@ void perbaruiStatus(pinjaman data[], int jumlahData) {
     }
 }
 
+void rekapData(pinjaman data[], int jumlahData) {
+    int belumKembali = 0;
+    int sudahKembali = 0;
+    int terlambat = 0;
+    int meminjamkan = 0;
+    int meminjam = 0;
+
+    // Memeriksa ketersediaan data
+    if (jumlahData == 0) {
+        printf("Belum ada data peminjaman,\n");
+        return;
+    }
+
+    // Mengolah seluruh data
+    for (int i = 0; i < jumlahData; i++) {
+        // Menghitung berdasarkan status
+        if (data[i].status == 0) {
+            belumKembali++;
+        } else {
+            sudahKembali++;
+        }
+
+        // Menghitung transaksi yang terlambat
+        if (data[i].sisaHari < 0 && data[i].status == 0) {
+            terlambat++;
+        } 
+
+        // Menghitung berdasarkan arah peminjaman
+        if (data[i].arah == 1) {
+            meminjamkan++;
+        } else {
+            meminjam++;
+        }
+    }
+
+    // Menampilkan hasil rekap
+    printf("\n====================================\n");
+    printf("       REKAP DATA PEMINJAMAN        \n");
+    printf("====================================\n");
+
+    printf("Total transaksi       : %d\n", jumlahData);
+    printf("Belum kembali         : %d\n", belumKembali);
+    printf("Sudah kembali         : %d\n", sudahKembali);
+    printf("Terlambat             : %d\n", terlambat);
+
+    printf("------------------------------------\n");
+    printf("Saya meminjamkan      : %d\n", meminjamkan);
+    printf("Saya meminjam         : %d\n", meminjam);
+    printf("====================================\n");
+}
+
 int main(void) {
    /*Array of struct dan penghitung isinya*/
    pinjaman data[KAPASITAS];
@@ -405,7 +456,7 @@ int main(void) {
             case 1: tambahData(data, &jumlahData); break;
             case 2: tampilkanData(data, jumlahData); break;
             case 3: perbaruiStatus(data, jumlahData); break;
-            case 4: printf("[Rekap - belum dibuat]\n"); break;
+            case 4: rekapData(data, jumlahData); break;
             case 5: cariData(data, jumlahData); break;
             case 0: printf("Terima kasih\n"); break;
         }
