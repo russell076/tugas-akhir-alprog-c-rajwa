@@ -26,9 +26,10 @@ void tampilkanMenu(void) {
     printf("==========================\n");
     printf("1. Tambah data\n");
     printf("2. Tampilkan data\n");
-    printf("3. Perbarui status\n");
-    printf("4. Rekap\n");
-    printf("5. Cari\n");
+    printf("3. Urutkan data (selection sort)\n");
+    printf("4. Perbarui status\n");
+    printf("5. Rekap\n");
+    printf("6. Cari\n");
     printf("0. Keluar\n");
 }
 
@@ -214,7 +215,23 @@ int urutkanData(pinjaman data[], int jumlahData, pinjaman hasil[]) {
 }
 
 void tampilkanData(pinjaman data[], int jumlahData) {
+    if (jumlahData == 0) {
+        printf("Belum ada data.\n");
+        return;
+    }
+
+    cetakHeader();
+
+    for (int i = 0; i < jumlahData; i++) {
+        cetakBaris(data[i]);
+    }
+
+    printf("=======================================================================================================================\n");
+}
+
+void sorting(pinjaman data[], int jumlahData) {
     pinjaman hasil[KAPASITAS];
+
 
     if (jumlahData == 0) {
         printf("Belum ada data.\n");
@@ -222,6 +239,8 @@ void tampilkanData(pinjaman data[], int jumlahData) {
     }
 
     urutkanData(data, jumlahData, hasil);
+
+    printf("\nDATA SETELAH DIURUTKAN (SELECTION SORT)\n");
 
     cetakHeader();
 
@@ -439,25 +458,47 @@ void rekapData(pinjaman data[], int jumlahData) {
     printf("====================================\n");
 }
 
+/*void dataKapasitasPenuh(pinjaman data[], int *jumlahData) {
+    for (int i = 0; i < KAPASITAS; i++) {
+        data[i].id = i + 1;
+
+        sprintf(data[i].namaBarang, "Barang %d", i + 1);
+        sprintf(data[i].namaPihak, "Pihak %d", i + 1);
+        strcpy(data[i].kelompok, "Pengujian");
+
+        data[i].arah = 1;
+        data[i].jenis = 2;
+        data[i].nominal = i + 1;
+        data[i].sisaHari = KAPASITAS - i;
+        data[i].status = 0;
+    }
+
+    *jumlahData = KAPASITAS;
+}
+*/
+
 int main(void) {
    /*Array of struct dan penghitung isinya*/
    pinjaman data[KAPASITAS];
    int jumlahData = 0;
    int pilihan;
 
+   //dataKapasitasPenuh(data, &jumlahData);
+   
     // Muat Data Contoh
     dataContoh(data, &jumlahData);
 
     do {
         tampilkanMenu();
-        pilihan = validasiAngka("Masukkan pilihan: ", 0, 5);
+        pilihan = validasiAngka("Masukkan pilihan: ", 0, 6);
 
         switch (pilihan) {
             case 1: tambahData(data, &jumlahData); break;
             case 2: tampilkanData(data, jumlahData); break;
-            case 3: perbaruiStatus(data, jumlahData); break;
-            case 4: rekapData(data, jumlahData); break;
-            case 5: cariData(data, jumlahData); break;
+            case 3: sorting(data, jumlahData); break;
+            case 4: perbaruiStatus(data, jumlahData); break;
+            case 5: rekapData(data, jumlahData); break;
+            case 6: cariData(data, jumlahData); break;
             case 0: printf("Terima kasih\n"); break;
         }
     } while (pilihan != 0);
