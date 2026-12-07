@@ -171,5 +171,4 @@ Saya meminjam         : 2
 | [strcpy, cppreference](https://en.cppreference.com/w/c/string/byte/strcpy) | Mengisi data teks pada `dataContoh()` |
 | [snprintf, cppreference](https://en.cppreference.com/w/c/io/fprintf) | Menyusun teks nominal ("Rp ..." / "... unit") pada `cetakBaris()` |
 | [C programming/String manipulation, Wikibooks](https://en.wikibooks.org/wiki/C_programming/String_manipulation) | Referensi umum penggunaan fungsi string di `string.h` |
-| [isi materi / modul perkuliahan] | [isi bagian yang kamu ambil, misalnya struct, array of struct, atau pola menu do-while] |
 | Claude (Anthropic), asisten AI | Bantuan penulisan dokumentasi README. Rincian lengkap di [docs/penggunaan-ai.pdf](docs/penggunaan-ai.pdf) |
