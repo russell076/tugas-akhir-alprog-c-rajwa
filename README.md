@@ -1,1 +1,1 @@
-# tugas-akhir-alprog-c-M-Rajwa-Sidqi-Musali
+# Sistem Manajemen Peminjaman Barang dan Uang Antar Mahasiswa Berbasis Terminal
