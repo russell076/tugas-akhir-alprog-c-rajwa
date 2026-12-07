@@ -156,3 +156,20 @@ Saya meminjam         : 2
 - Pencarian hanya berdasarkan nama pihak, harus sama persis, dan membedakan huruf besar/kecil (misalnya "damha" tidak menemukan "Damha").
 - Transaksi hanya mencakup uang dan barang.
 - Panjang teks dibatasi (nama barang 40 karakter, nama pihak dan kelompok masing-masing 20 karakter), nominal uang maksimal Rp 100.000.000, dan jumlah unit maksimal 100.
+
+## 8. Sumber pustaka dan kode yang digunakan
+
+| Sumber | Bagian yang digunakan |
+|---|---|
+| [Selection Sort, GeeksforGeeks](https://www.geeksforgeeks.org/selection-sort/) | Konsep dan langkah algoritma selection sort (cari indeks minimum, lalu tukar posisi) pada `urutkanData()` dan blok pengurutan di `cariData()` |
+| [Selection sort, Wikipedia](https://en.wikipedia.org/wiki/Selection_sort) | Referensi tambahan untuk algoritma selection sort |
+| [Linear Search, GeeksforGeeks](https://www.geeksforgeeks.org/linear-search/) | Konsep sequential/linear search pada `cariData()` (berdasarkan nama pihak) dan `perbaruiStatus()` (berdasarkan ID) |
+| [fgets, cppreference](https://en.cppreference.com/w/c/io/fgets) | Pembacaan input satu baris pada `validasiAngka()` dan `validasiTeks()` |
+| [sscanf, cppreference](https://en.cppreference.com/w/c/io/fscanf) | Konversi teks menjadi angka dan pengecekan input angka pada `validasiAngka()` |
+| [strcspn, cppreference](https://en.cppreference.com/w/c/string/byte/strcspn) | Menghapus karakter newline dari hasil `fgets` pada `validasiTeks()` |
+| [strcmp, cppreference](https://en.cppreference.com/w/c/string/byte/strcmp) | Membandingkan nama pihak pada `cariData()` |
+| [strcpy, cppreference](https://en.cppreference.com/w/c/string/byte/strcpy) | Mengisi data teks pada `dataContoh()` |
+| [snprintf, cppreference](https://en.cppreference.com/w/c/io/fprintf) | Menyusun teks nominal ("Rp ..." / "... unit") pada `cetakBaris()` |
+| [C programming/String manipulation, Wikibooks](https://en.wikibooks.org/wiki/C_programming/String_manipulation) | Referensi umum penggunaan fungsi string di `string.h` |
+| [isi materi / modul perkuliahan] | [isi bagian yang kamu ambil, misalnya struct, array of struct, atau pola menu do-while] |
+| Claude (Anthropic), asisten AI | Bantuan penulisan dokumentasi README. Rincian lengkap di [docs/penggunaan-ai.pdf](docs/penggunaan-ai.pdf) |
