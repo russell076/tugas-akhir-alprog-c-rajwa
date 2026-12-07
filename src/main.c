@@ -8,7 +8,7 @@
 #define PANJANG_GRUP 20
 
 /*Struct: Kumpulan informasi catatan peminjaman*/
-typedef struct {
+typedef struct Pinjaman{
     int id;
     char namaBarang[PANJANG_BARANG];
     char namaPihak[PANJANG_NAMA];
