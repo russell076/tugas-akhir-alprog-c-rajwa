@@ -47,10 +47,10 @@ Semua kode berada di `src/main.c`.
 
 | Aspek | Keterangan |
 |---|---|
-| **Sistem operasi** | [isi, contoh: Windows 11 / Ubuntu 24.04] |
-| **Compiler** | [isi versi, cek dengan `gcc --version`, contoh: gcc 13.2.0] |
+| **Sistem operasi** | Windows 10 |
+| **Compiler** | gcc (Rev5, Built by MSYS2 project) 16.1.0 |
 | **Perintah kompilasi** | `gcc src/main.c -o program -Wall` |
-| **Cara menjalankan** | `./program` (Linux/macOS) atau `program.exe` (Windows) |
+| **Cara menjalankan** | saya pakai ekstensi code runner di VScode, jadi tinggal pake short cut (ctrl + alt + n) |
 
 ### Contoh penggunaan
 
@@ -136,12 +136,12 @@ Saya meminjam         : 2
 
 | Dokumen | Link file |
 |---|---|
-| Usulan masalah | [docs/usulan-masalah.md](docs/usulan-masalah.md) |
-| Rancangan | [docs/rancangan.md](docs/rancangan.md) |
-| Laporan | [docs/laporan.md](docs/laporan.md) |
-| Pengujian | [docs/pengujian.md](docs/pengujian.md) |
-| Catatan proses | [docs/catatan-proses.md](docs/catatan-proses.md) |
-| Pernyataan penggunaan AI | [docs/penggunaan-ai.md](docs/penggunaan-ai.md) |
+| Usulan masalah | [docs/usulan-masalah.pdf](docs/usulan-masalah.pdf) |
+| Rancangan | [docs/rancangan.pdf](docs/rancangan.pdf) |
+| Laporan | [docs/laporan.pdf](docs/laporan.pdf) |
+| Pengujian | [docs/pengujian.pdf](docs/pengujian.pdf) |
+| Catatan proses | [docs/catatan-proses.pdf](docs/catatan-proses.pdf) |
+| Pernyataan penggunaan AI | [docs/penggunaan-ai.pdf](docs/penggunaan-ai.pdf) |
 
 ## 6. Video presentasi
 
