@@ -169,3 +169,4 @@ Saya meminjam         : 2
 | [strcmp, cppreference](https://en.cppreference.com/w/c/string/byte/strcmp) | Membandingkan nama pihak pada `cariData()` |
 | [strcpy, cppreference](https://en.cppreference.com/w/c/string/byte/strcpy) | Mengisi data teks pada `dataContoh()` |
 | [snprintf, cppreference](https://en.cppreference.com/w/c/io/fprintf) | Menyusun teks nominal ("Rp ..." / "... unit") pada `cetakBaris()` |
+|Claude (Anthropic), asisten AI | Bantuan penulisan dokumentasi README.md, dengan catatan isinya saya ketik sendiri AI hanya membantu penulisan syntax readme.md|
