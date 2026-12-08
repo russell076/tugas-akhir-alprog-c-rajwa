@@ -483,7 +483,7 @@ int main(void) {
    int jumlahData = 0;
    int pilihan;
 
-   //dataKapasitasPenuh(data, &jumlahData);
+    //dataKapasitasPenuh(data, &jumlahData);
    
     // Muat Data Contoh
     dataContoh(data, &jumlahData);
