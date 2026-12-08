@@ -458,7 +458,7 @@ void rekapData(pinjaman data[], int jumlahData) {
     printf("====================================\n");
 }
 
-/*void dataKapasitasPenuh(pinjaman data[], int *jumlahData) {
+void dataKapasitasPenuh(pinjaman data[], int *jumlahData) {
     for (int i = 0; i < KAPASITAS; i++) {
         data[i].id = i + 1;
 
@@ -475,7 +475,7 @@ void rekapData(pinjaman data[], int jumlahData) {
 
     *jumlahData = KAPASITAS;
 }
-*/
+
 
 int main(void) {
    /*Array of struct dan penghitung isinya*/
