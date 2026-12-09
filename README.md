@@ -145,7 +145,7 @@ Saya meminjam         : 2
 
 ## 6. Video presentasi
 
-[Tonton video presentasi](ISI_LINK_VIDEO)
+[Link video presentasi](https://drive.google.com/drive/folders/10YTagjRd-GZ2XGSKZAK4xAb9KvHPY38d)
 
 ## 7. Keterbatasan program
 
