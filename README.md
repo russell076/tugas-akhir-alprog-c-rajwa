@@ -49,8 +49,8 @@ Semua kode berada di `src/main.c`.
 |---|---|
 | **Sistem operasi** | Windows 10 |
 | **Compiler** | gcc (Rev5, Built by MSYS2 project) 16.1.0 |
-| **Perintah kompilasi** | `gcc src/main.c -o program -Wall` |
-| **Cara menjalankan** | saya pakai ekstensi code runner di VScode, jadi tinggal pake short cut (ctrl + alt + n) |
+| **Perintah kompilasi** | `gcc src/main.c -o program -Wall`|
+| **Cara menjalankan** | Saya menggunakan ekstensi code runner yang tersedia di VScode untuk menjalankan program dengan cara menekan kombinasi ctrl + alt + N|
 
 ### Contoh penggunaan
 
@@ -153,7 +153,7 @@ Saya meminjam         : 2
 - Kapasitas maksimal 20 catatan.
 - Belum ada fitur hapus data, ubah data, dan pembatalan perubahan status.
 - Tenggat berupa jumlah hari yang diinput manual, bukan tanggal kalender, sehingga tidak berkurang otomatis seiring waktu.
-- Pencarian hanya berdasarkan nama pihak, harus sama persis, dan membedakan huruf besar/kecil (misalnya "damha" tidak menemukan "Damha").
+- Pencarian hanya berdasarkan nama pihak, harus sama persis, dan membedakan huruf besar/kecil (contoh "Damha" berbeda dengan "damha")
 - Transaksi hanya mencakup uang dan barang.
 - Panjang teks dibatasi (nama barang 40 karakter, nama pihak dan kelompok masing-masing 20 karakter), nominal uang maksimal Rp 100.000.000, dan jumlah unit maksimal 100.
 
